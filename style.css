@@ -1,0 +1,780 @@
+/*
+================================================================
+🌎 TRAVEL DESTINATION GUIDE - STYLING SHEET
+Designed with high-end, premium dark-mode, glassmorphism aesthetics.
+Features smooth animations, modern typography, responsive grids,
+and customized dark-theme Google Maps integration.
+================================================================
+*/
+
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap");
+
+:root {
+  /* Color Palette (Deep Space & Vibrant Accents) */
+  --bg-primary: #090d16;
+  --bg-secondary: #0f1626;
+  --bg-card: rgba(20, 30, 54, 0.45);
+  --border-color: rgba(255, 255, 255, 0.08);
+  --text-primary: #f3f4f6;
+  --text-secondary: #9ca3af;
+  --text-muted: #6b7280;
+
+  /* Core Accents & Glows */
+  --accent-primary: #8b5cf6; /* Violet */
+  --accent-secondary: #db2777; /* Pink-Rose */
+  --accent-primary-glow: rgba(139, 92, 246, 0.4);
+
+  /* Destination Theme Colors & Ambient Shadows */
+  --paris-accent: #f472b6;
+  --paris-glow: rgba(244, 114, 182, 0.18);
+
+  --kyoto-accent: #f87171;
+  --kyoto-glow: rgba(248, 113, 113, 0.18);
+
+  --newyork-accent: #38bdf8;
+  --newyork-glow: rgba(56, 189, 248, 0.18);
+
+  --delhi-accent: #fbbf24;
+  --delhi-glow: rgba(251, 191, 36, 0.18);
+
+  --sydney-accent: #2dd4bf;
+  --sydney-glow: rgba(45, 212, 191, 0.18);
+
+  /* Typography */
+  --font-serif: "Playfair Display", serif;
+  --font-sans: "Plus Jakarta Sans", sans-serif;
+
+  /* Layout Details */
+  --shadow-glow: 0 12px 40px 0 rgba(0, 0, 0, 0.5);
+  --glass-blur: blur(16px);
+  --radius-lg: 24px;
+  --radius-md: 16px;
+  --radius-sm: 8px;
+  --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* -------------------------------------------------------------
+   GLOBAL RESET & DECORATIONS
+   ------------------------------------------------------------- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
+
+html::-webkit-scrollbar {
+  display: none;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  overflow-x: hidden;
+  overflow-y: scroll; /* Keep scrollable */
+  position: relative;
+  min-height: 100vh;
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
+
+body::-webkit-scrollbar {
+  display: none;
+}
+
+/* Ambient Colorful Backdrops for Premium Depth */
+body::before,
+body::after {
+  content: "";
+  position: absolute;
+  width: 450px;
+  height: 450px;
+  border-radius: 50%;
+  filter: blur(160px);
+  z-index: -1;
+  opacity: 0.25;
+  pointer-events: none;
+}
+
+body::before {
+  background: var(--accent-primary);
+  top: 15%;
+  left: -150px;
+  animation: floatGlow 14s infinite alternate ease-in-out;
+}
+
+body::after {
+  background: var(--accent-secondary);
+  top: 65%;
+  right: -150px;
+  animation: floatGlow 14s infinite alternate-reverse ease-in-out;
+}
+
+@keyframes floatGlow {
+  0% {
+    transform: translateY(0) scale(1) rotate(0deg);
+  }
+  100% {
+    transform: translateY(60px) scale(1.15) rotate(45deg);
+  }
+}
+
+/* -------------------------------------------------------------
+   HERO / HEADER SECTION
+   ------------------------------------------------------------- */
+header {
+  text-align: center;
+  padding: 100px 24px 48px;
+  background: radial-gradient(
+    circle at center,
+    rgba(139, 92, 246, 0.08) 0%,
+    transparent 60%
+  );
+  position: relative;
+}
+
+header h1 {
+  font-family: var(--font-serif);
+  font-size: 3.5rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, #ffffff 40%, rgba(255, 255, 255, 0.65));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 16px;
+  letter-spacing: -0.02em;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+}
+
+/* Globe Icon in Header */
+header h1 i.fa-earth-americas {
+  -webkit-text-fill-color: transparent;
+  background: linear-gradient(135deg, var(--accent-primary), #38bdf8, var(--accent-secondary));
+  -webkit-background-clip: text;
+  font-size: 3.2rem;
+  filter: drop-shadow(0 0 12px rgba(139, 92, 246, 0.35));
+  animation: globeSpin 18s linear infinite;
+}
+
+@keyframes globeSpin {
+  0%   { transform: rotateY(0deg); }
+  100% { transform: rotateY(360deg); }
+}
+
+header p {
+  font-size: 1.2rem;
+  color: var(--text-secondary);
+  max-width: 600px;
+  margin: 0 auto;
+  font-weight: 300;
+  letter-spacing: 0.01em;
+}
+
+/* -------------------------------------------------------------
+   STICKY FLOATING CAPSULE NAVIGATION
+   ------------------------------------------------------------- */
+nav {
+  position: sticky;
+  top: 24px;
+  z-index: 100;
+  margin: 0 auto 80px;
+  max-width: 950px;
+  width: calc(100% - 48px);
+  background: rgba(10, 15, 30, 0.6);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--border-color);
+  border-radius: 50px;
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow:
+    var(--shadow-glow),
+    0 1px 0 0 rgba(255, 255, 255, 0.05) inset;
+  transition: var(--transition-smooth);
+}
+
+nav:hover {
+  border-color: rgba(255, 255, 255, 0.15);
+  box-shadow:
+    var(--shadow-glow),
+    0 0 20px rgba(139, 92, 246, 0.15);
+}
+
+nav h2 {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--text-secondary);
+  margin: 0;
+  padding-right: 20px;
+  border-right: 1px solid var(--border-color);
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+/* Buttons in Navigation */
+nav button {
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+}
+
+nav button a {
+  text-decoration: none;
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 8px 16px;
+  border-radius: 30px;
+  display: block;
+  transition: var(--transition-smooth);
+  letter-spacing: 0.01em;
+}
+
+nav button:hover a {
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+/* Dynamic Hover Effects matching country themes */
+nav button:has(a[href="#paris"]):hover a {
+  color: var(--paris-accent);
+  background: rgba(244, 114, 182, 0.08);
+}
+
+nav button:has(a[href="#kyoto"]):hover a {
+  color: var(--kyoto-accent);
+  background: rgba(248, 113, 113, 0.08);
+}
+
+nav button:has(a[href="#newyork"]):hover a {
+  color: var(--newyork-accent);
+  background: rgba(56, 189, 248, 0.08);
+}
+
+nav button:has(a[href="#delhi"]):hover a {
+  color: var(--delhi-accent);
+  background: rgba(251, 191, 36, 0.08);
+}
+
+nav button:has(a[href="#sydney"]):hover a {
+  color: var(--sydney-accent);
+  background: rgba(45, 212, 191, 0.08);
+}
+
+nav button:has(a[href="#contact"]):hover a {
+  color: #fff;
+  background: linear-gradient(
+    135deg,
+    var(--accent-primary),
+    var(--accent-secondary)
+  );
+  box-shadow: 0 4px 12px rgba(139, 92, 246, 0.25);
+}
+
+/* -------------------------------------------------------------
+   MAIN LAYOUT & CARDS SYSTEM
+   ------------------------------------------------------------- */
+main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 80px;
+  overflow: hidden;
+}
+
+/* Smooth layout separators */
+hr {
+  border: none;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--border-color) 20%,
+    var(--border-color) 80%,
+    transparent
+  );
+  margin: 0;
+}
+
+/* Card Sections */
+section {
+  position: relative;
+  border-radius: var(--radius-lg);
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  padding: 48px;
+  box-shadow: var(--shadow-glow);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  overflow: hidden;
+  transition: var(--transition-smooth);
+}
+
+/* Top elegant neon indicator border */
+section::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--accent-primary),
+    transparent
+  );
+  opacity: 0;
+  transition: var(--transition-smooth);
+}
+
+section:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+section:hover::before {
+  opacity: 1;
+}
+
+/* Destination Accent Borders & Ambient Hover Shadow Glows */
+#paris:hover {
+  box-shadow:
+    0 20px 50px -10px var(--paris-glow),
+    var(--shadow-glow);
+}
+#paris::before {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--paris-accent),
+    transparent
+  );
+}
+
+#kyoto:hover {
+  box-shadow:
+    0 20px 50px -10px var(--kyoto-glow),
+    var(--shadow-glow);
+}
+#kyoto::before {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--kyoto-accent),
+    transparent
+  );
+}
+
+#newyork:hover {
+  box-shadow:
+    0 20px 50px -10px var(--newyork-glow),
+    var(--shadow-glow);
+}
+#newyork::before {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--newyork-accent),
+    transparent
+  );
+}
+
+#delhi:hover {
+  box-shadow:
+    0 20px 50px -10px var(--delhi-glow),
+    var(--shadow-glow);
+}
+#delhi::before {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--delhi-accent),
+    transparent
+  );
+}
+
+#sydney:hover {
+  box-shadow:
+    0 20px 50px -10px var(--sydney-glow),
+    var(--shadow-glow);
+}
+#sydney::before {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--sydney-accent),
+    transparent
+  );
+}
+
+#contact:hover {
+  box-shadow:
+    0 20px 50px -10px var(--accent-primary-glow),
+    var(--shadow-glow);
+}
+#contact::before {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--accent-primary),
+    var(--accent-secondary),
+    transparent
+  );
+}
+
+/* Article Multi-Column Layout */
+article {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr 1fr; /* Premium split grid: Description, visual image, live location map */
+  gap: 32px;
+  align-items: stretch;
+}
+
+/* Grid Columns Management */
+article h2 {
+  grid-column: 1 / -1; /* Header spans across all columns */
+  font-family: var(--font-serif);
+  font-size: 2.25rem;
+  font-weight: 700;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 8px;
+  letter-spacing: -0.01em;
+}
+
+/* National Flag Icons */
+article h2 .fi {
+  font-size: 1.6rem;
+  border-radius: 5px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  flex-shrink: 0;
+  transition: var(--transition-smooth);
+}
+
+article h2 .fi:hover {
+  transform: scale(1.15);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+}
+
+article p {
+  grid-column: 1; /* Aligns paragraph text to the left side */
+  color: var(--text-secondary);
+  font-size: 1.05rem;
+  line-height: 1.75;
+  font-weight: 400;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* Hide raw "Location:" text tag since map is modernly integrated self-explanatory */
+article h3 {
+  display: none;
+}
+
+/* -------------------------------------------------------------
+   MEDIA SHOWCASE (IMAGES & CUSTOM MAPS)
+   ------------------------------------------------------------- */
+article img {
+  grid-column: 2;
+  width: 100% !important;
+  height: 260px !important;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  transition: var(--transition-smooth);
+}
+
+article img:hover {
+  transform: scale(1.03) translateY(-2px);
+  border-color: rgba(255, 255, 255, 0.2);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.45);
+}
+
+/* Styled Live Maps with Integrated Dark Mode filter */
+article iframe {
+  grid-column: 3;
+  width: 100% !important;
+  height: 260px !important;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  /* Custom filter matches standard Google map tiles nicely to a deep slate atmosphere */
+  filter: invert(90%) hue-rotate(180deg) opacity(0.8) contrast(95%);
+  transition: var(--transition-smooth);
+}
+
+article iframe:hover {
+  filter: invert(90%) hue-rotate(180deg) opacity(1) contrast(100%);
+  border-color: rgba(255, 255, 255, 0.25);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+}
+
+/* -------------------------------------------------------------
+   CONTACT FORM SECTION (Modern Block Table Redesign)
+   ------------------------------------------------------------- */
+#contact {
+  max-width: 650px;
+  margin: 0 auto 40px;
+  width: 100%;
+}
+
+#contact h2 {
+  font-family: var(--font-serif);
+  font-size: 2.25rem;
+  color: #fff;
+  text-align: center;
+  margin-bottom: 24px;
+  letter-spacing: -0.01em;
+}
+
+#contact form {
+  width: 100%;
+}
+
+/* Freeing the form structure from rigid layout using block rendering */
+#contact table,
+#contact tbody,
+#contact tr,
+#contact td {
+  display: block;
+  width: 100%;
+  border-collapse: collapse;
+}
+
+#contact tr {
+  margin-bottom: 18px;
+}
+
+#contact tr:last-child {
+  margin-bottom: 0;
+  margin-top: 24px;
+}
+
+#contact td {
+  padding: 0;
+}
+
+/* Labels */
+#contact label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+  display: block;
+}
+
+/* Sleek Futuristic Fields */
+#contact input[type="text"],
+#contact input[type="email"],
+#contact textarea {
+  width: 100%;
+  padding: 14px 18px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border-color);
+  color: #fff;
+  font-family: var(--font-sans);
+  font-size: 0.98rem;
+  transition: var(--transition-smooth);
+  outline: none;
+}
+
+#contact input[type="text"]::placeholder,
+#contact input[type="email"]::placeholder,
+#contact textarea::placeholder {
+  color: var(--text-muted);
+}
+
+#contact input[type="text"]:focus,
+#contact input[type="email"]:focus,
+#contact textarea:focus {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.15);
+}
+
+#contact textarea {
+  resize: vertical;
+  min-height: 130px;
+}
+
+/* Form Action Button */
+#contact button[type="submit"] {
+  width: 100%;
+  padding: 15px;
+  border-radius: 12px;
+  border: none;
+  background: linear-gradient(
+    135deg,
+    var(--accent-primary),
+    var(--accent-secondary)
+  );
+  color: #fff;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(139, 92, 246, 0.3);
+  transition: var(--transition-smooth);
+}
+
+#contact button[type="submit"]:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 6px 20px rgba(139, 92, 246, 0.5),
+    0 0 0 1px rgba(255, 255, 255, 0.1) inset;
+  opacity: 0.95;
+}
+
+#contact button[type="submit"]:active {
+  transform: translateY(0);
+}
+
+/* -------------------------------------------------------------
+   FOOTER
+   ------------------------------------------------------------- */
+footer {
+  text-align: center;
+  padding: 60px 24px;
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  border-top: 1px solid var(--border-color);
+  margin-top: 100px;
+  background: linear-gradient(
+    to top,
+    rgba(15, 22, 42, 0.4) 0%,
+    transparent 100%
+  );
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+/* Pulsing heart icon styling */
+footer::after {
+  content: "";
+  display: block;
+  height: 1px;
+}
+
+/* -------------------------------------------------------------
+   RESPONSIVE MEDIA QUERY ADAPTATIONS
+   ------------------------------------------------------------- */
+@media (max-width: 1024px) {
+  header {
+    padding: 80px 24px 40px;
+  }
+
+  header h1 {
+    font-size: 2.8rem;
+  }
+
+  nav {
+    flex-direction: column;
+    border-radius: var(--radius-md);
+    padding: 16px;
+    gap: 12px;
+    top: 12px;
+    max-width: 500px;
+  }
+
+  nav h2 {
+    border-right: none;
+    border-bottom: 1px solid var(--border-color);
+    padding-right: 0;
+    padding-bottom: 8px;
+    width: 100%;
+    text-align: center;
+  }
+
+  nav button {
+    width: 100%;
+  }
+
+  nav button a {
+    text-align: center;
+    padding: 10px 0;
+  }
+
+  main {
+    gap: 48px;
+  }
+
+  section {
+    padding: 32px;
+  }
+
+  article {
+    grid-template-columns: 1fr; /* Single column stack */
+    gap: 20px;
+  }
+
+  article p {
+    grid-column: 1;
+    margin-bottom: 8px;
+  }
+
+  article img {
+    grid-column: 1;
+    height: 240px !important;
+  }
+
+  article iframe {
+    grid-column: 1;
+    height: 240px !important;
+  }
+}
+
+@media (max-width: 600px) {
+  header h1 {
+    font-size: 2.2rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  header p {
+    font-size: 1rem;
+  }
+
+  section {
+    padding: 24px 16px;
+    border-radius: var(--radius-md);
+  }
+
+  article h2 {
+    font-size: 1.65rem;
+  }
+
+  article p {
+    font-size: 0.96rem;
+  }
+
+  article img,
+  article iframe {
+    height: 200px !important;
+  }
+}
