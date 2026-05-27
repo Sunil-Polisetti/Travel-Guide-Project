@@ -183,7 +183,7 @@ header p {
    STICKY FLOATING CAPSULE NAVIGATION
    ------------------------------------------------------------- */
 nav {
-  position: Absolute;
+  position: fixed;
   top: 24px;
   z-index: 100;
   margin: 0 auto 80px;
